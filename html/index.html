@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Resume Builder | Professional modern resumes</title>
+    <!-- Google Fonts for clean typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fa-solid fa-file-signature"></i>
+                <span>Resume<span class="text-primary">AI</span></span>
+            </div>
+        </div>
+    </header>
+
+    <main class="dashboard-layout">
+        <!-- Sidebar / Form -->
+        <aside class="editor-panel scrollpane">
+            <div class="panel-header">
+                <h2>Profile Details</h2>
+                <p>Fill in your details to let AI generate your resume.</p>
+            </div>
+            <form id="resume-form" class="resume-form">
+                <div class="form-section">
+                    <h3><i class="fa-solid fa-user text-primary"></i> Personal Info</h3>
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" name="fullName" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="john@domain.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+1 (555) 000-0000" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3><i class="fa-solid fa-briefcase text-primary"></i> Experience & Skills</h3>
+                    <div class="form-group">
+                        <label for="skills">Skills (comma separated)</label>
+                        <textarea id="skills" name="skills" rows="2"
+                            placeholder="JavaScript, React, Node.js, Python, Leadership..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="projects">Projects</label>
+                        <textarea id="projects" name="projects" rows="3"
+                            placeholder="Describe key projects, technologies used, and outcomes..."></textarea>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3><i class="fa-solid fa-graduation-cap text-primary"></i> Background</h3>
+                    <div class="form-group">
+                        <label for="education">Education</label>
+                        <textarea id="education" name="education" rows="2"
+                            placeholder="B.S. in Computer Science - University Name (2018-2022)"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="jobDescription">Target Job Description</label>
+                        <textarea id="jobDescription" name="jobDescription" rows="4"
+                            placeholder="Paste the job description here so AI can tailor your resume..."></textarea>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="generate-btn" class="btn btn-primary btn-block">
+                        <span>Generate AI Resume</span>
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </button>
+                </div>
+            </form>
+        </aside>
+
+        <!-- Preview Area -->
+        <section class="preview-panel">
+            <div class="preview-toolbar">
+                <div class="status-indicator">
+                    <span id="preview-status"><i class="fa-solid fa-circle-info"></i> Fill the form to generate</span>
+                </div>
+                <button id="download-btn" class="btn btn-secondary" disabled>
+                    <i class="fa-solid fa-download"></i> Download PDF
+                </button>
+            </div>
+
+            <div class="preview-container scrollpane">
+                <!-- Loading State -->
+                <div id="loading-overlay" class="loading-overlay hidden">
+                    <div class="spinner"></div>
+                    <p>AI is crafting your resume...</p>
+                </div>
+
+                <!-- The A4 sized paper preview -->
+                <div id="resume-document" class="resume-document empty-state">
+                    <div class="empty-placeholder">
+                        <div class="placeholder-icon"><i class="fa-regular fa-file-lines"></i></div>
+                        <h3>No Resume Generated</h3>
+                        <p>Fill in your details on the left and click "Generate AI Resume" to see your tailored
+                            professional resume here.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.0/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="../js/script.js"></script>
+</body>
+
+</html>
